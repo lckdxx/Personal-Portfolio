@@ -1,10 +1,10 @@
 # Jaycee Thea L. Guarino — Personal Portfolio
 
-A professional personal portfolio website showcasing my projects, technical skills, education, and professional experience as a fourth-year BS Information Technology student.
+A personal portfolio project built with React, Vite, and Tailwind CSS.
 
 ## About the Project
 
-This portfolio serves as my digital professional profile, highlighting my experience in UI/UX design, web development, mobile application development, and technology-driven projects.
+The project is being developed in phases. Phase 2 establishes reusable visual foundations and a temporary design-system preview; the portfolio website itself has not yet been built.
 
 ## Technology Stack
 
@@ -15,15 +15,13 @@ This portfolio serves as my digital professional profile, highlighting my experi
 - Lucide React
 - Motion for React
 
-## Features (Planned)
+## Phase 2
 
-- Responsive single-page portfolio
-- Light and dark themes
-- Project showcase and case studies
-- Technical skills section
-- Professional experience and education
-- Downloadable resume
-- Contact and social links
+- CSS-first design tokens using Tailwind CSS v4
+- Coordinated light and dark themes, with light mode as the first-visit default
+- Saved theme preference using the `jaycee-portfolio-theme` localStorage key
+- Reusable button and theme-toggle components
+- Responsive temporary design-system preview
 
 ## Project Structure
 
@@ -35,6 +33,13 @@ public/
 src/
   assets/
   components/
+    preview/
+      DesignSystemPreview.jsx
+    ui/
+      Button.jsx
+      ThemeToggle.jsx
+  context/
+    ThemeProvider.jsx
   sections/
   data/
   App.jsx
@@ -77,7 +82,7 @@ npm run build
 
 ## Deployment
 
-Planned deployment platform: GitHub Pages.
+Deployment target: GitHub Pages. The Vite base path is `/Personal-Portfolio/`.
 
 ## Author
 
@@ -87,4 +92,4 @@ BS Information Technology Student
 
 ## Project Status
 
-In Development — Phase 1: Project Initialization and Configuration.
+In Development — Phase 2: Reusable Design System and Theme Architecture.

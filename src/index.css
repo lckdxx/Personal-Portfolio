@@ -1,17 +1,102 @@
 @import "tailwindcss";
 
-/* Global baseline */
+:root {
+  color-scheme: light;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --page: #f7f8f6;
+  --surface: #ffffff;
+  --surface-subtle: #eef2ef;
+  --foreground: #172321;
+  --muted: #586762;
+  --border: #dce4df;
+  --accent: #087e75;
+  --accent-hover: #06675f;
+  --accent-foreground: #ffffff;
+  --accent-subtle: #e2f2ef;
+  --focus: #087e75;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #101715;
+  --surface: #18211e;
+  --surface-subtle: #202c28;
+  --foreground: #edf4f0;
+  --muted: #a7b6af;
+  --border: #35433d;
+  --accent: #69c9b9;
+  --accent-hover: #86d8ca;
+  --accent-foreground: #10211e;
+  --accent-subtle: #203d37;
+  --focus: #86d8ca;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-focus: var(--focus);
+  --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1.25rem;
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
+  min-width: 320px;
+  min-height: 100%;
   scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background-color: var(--page);
+  color: var(--foreground);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent-subtle);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
