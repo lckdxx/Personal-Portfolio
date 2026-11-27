@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A temporary design-system preview for the Personal Portfolio project."
+      content="Personal portfolio of Jaycee Thea L. Guarino, a Hybrid IT Professional."
     />
     <meta name="theme-color" content="#f7f8f6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,7 +32,18 @@
         document.documentElement.dataset.theme = theme
       })()
     </script>
-    <title>Design System Preview | Personal Portfolio</title>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search)
+        const route = params.get('__route')
+
+        if (route && route.startsWith('/')) {
+          const base = '%BASE_URL%'.replace(/\/$/, '')
+          window.history.replaceState(null, '', `${base}${route}`)
+        }
+      })()
+    </script>
+    <title>Jaycee Thea L. Guarino | Hybrid IT Professional</title>
   </head>
   <body>
     <div id="root"></div>

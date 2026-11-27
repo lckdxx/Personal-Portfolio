@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 const variants = {
   primary:
     'border border-accent bg-accent text-accent-foreground hover:border-accent-hover hover:bg-accent-hover',
@@ -8,20 +10,23 @@ const variants = {
 }
 
 function Button({
+  to,
   variant = 'primary',
   type = 'button',
   className = '',
   children,
   ...props
 }) {
+  const Component = to ? Link : 'button'
+
   return (
-    <button
-      type={type}
+    <Component
+      {...(to ? { to } : { type })}
       className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant] ?? variants.primary} ${className}`}
       {...props}
     >
       {children}
-    </button>
+    </Component>
   )
 }
 
