@@ -4,6 +4,8 @@ import Footer from './components/layout/Footer.jsx'
 import Navbar from './components/layout/Navbar.jsx'
 import ScrollToHash from './components/routing/ScrollToHash.jsx'
 import HomePage from './pages/HomePage.jsx'
+import HazoraCaseStudyPage from './pages/HazoraCaseStudyPage.jsx'
+import FarRoboticsCaseStudyPage from './pages/FarRoboticsCaseStudyPage.jsx'
 import ProjectPlaceholderPage from './pages/ProjectPlaceholderPage.jsx'
 
 function App() {
@@ -16,11 +18,11 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route
             path="/projects/hazora"
-            element={<ProjectPlaceholderPage title="HAZORA" />}
+            element={<HazoraCaseStudyPage />}
           />
           <Route
             path="/projects/far-robotics"
-            element={<ProjectPlaceholderPage title="F.A.R. Robotics" />}
+            element={<FarRoboticsCaseStudyPage />}
           />
           <Route
             path="*"

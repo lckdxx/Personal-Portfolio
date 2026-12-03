@@ -1,5 +1,7 @@
-import { ArrowUpRight, Image as ImageIcon } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
 const projects = [
   {
@@ -17,7 +19,8 @@ const projects = [
     ],
     context: 'Academic capstone project developed for an ArchEn Inc. target context.',
     to: '/projects/hazora',
-    imageLabel: 'HAZORA project visuals',
+    image: asset('images/hazora-web/dashboard.png'),
+    imageAlt: 'HAZORA web analytics dashboard with incident, PPE, and risk overview panels',
   },
   {
     name: 'F.A.R. — FIRE ASSAILANT ROBOT',
@@ -34,7 +37,8 @@ const projects = [
       'Project coordination and task delegation',
     ],
     to: '/projects/far-robotics',
-    imageLabel: 'F.A.R. Robotics project visuals',
+    image: asset('images/far-robotics/project/far-robot-main.png'),
+    imageAlt: 'F.A.R. robot prototype with its display and internal components visible',
   },
 ]
 
@@ -71,22 +75,12 @@ function ProjectsSection() {
               key={project.to}
               className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface"
             >
-              <div
-                role="img"
-                aria-label={`Project visual placeholder for ${project.name}. Actual imagery is not available yet.`}
-                className="flex aspect-[16/8] min-h-44 items-center justify-center border-b border-border bg-surface-subtle p-5 text-center sm:min-h-52 sm:p-7"
-              >
-                <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-xl border border-dashed border-border bg-page/70 px-4 py-5 sm:px-6 sm:py-6">
-                  <span className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-accent">
-                    <ImageIcon aria-hidden="true" size={19} strokeWidth={1.7} />
-                  </span>
-                  <span className="text-sm font-medium leading-5 text-foreground">
-                    {project.imageLabel}
-                  </span>
-                  <span className="text-xs leading-5 text-muted">
-                    Real project visuals will appear here
-                  </span>
-                </div>
+              <div className="aspect-[16/8] min-h-44 border-b border-border bg-surface-subtle sm:min-h-52">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  className="h-full w-full object-cover"
+                />
               </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-7">
