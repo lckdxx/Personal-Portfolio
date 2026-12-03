@@ -29,7 +29,7 @@ const projects = [
       'A compact firefighting robot concept designed for household fire-response scenarios. Flame sensors detect a nearby fire, prompting the robot to approach and activate a water pump.',
     technologies: ['Arduino', 'C++', 'Robotics', 'Embedded Systems'],
     context: 'Group project, developed during A.Y. 2020–2021.',
-    role: 'Lead Researcher and Developer',
+    role: 'Lead Researcher',
     contributions: [
       'Robot testing and experimentation',
       'Research and documentation',

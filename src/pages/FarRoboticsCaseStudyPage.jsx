@@ -376,7 +376,7 @@ function FarRoboticsCaseStudyPage() {
             />
             <div className="rounded-card border border-border bg-surface p-5 sm:p-7">
               <h3 className="font-heading text-lg font-semibold tracking-tight">
-                Lead Researcher and Developer
+                Lead Researcher
               </h3>
               <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
                 As a group project, my role focused on leading research and
