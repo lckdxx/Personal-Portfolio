@@ -19,24 +19,23 @@ function AboutSection() {
         </div>
         <div className="space-y-5 border-t border-border pt-5 text-base leading-7 text-muted lg:border-t-0 lg:pt-0">
           <p>
-            I'm a fourth-year Information Technology student developing my
-            skills across software development, interface design, databases,
-            and emerging technologies.
+            I'm a fourth-year BS Information Technology student seeking an IT
+            internship, with interests spanning support, operations, and
+            software development.
           </p>
           <p>
-            Through academic and collaborative projects, I've gained experience
-            exploring technical problems, developing system solutions,
-            conducting research, and translating ideas into functional
-            applications.
+            I'm building knowledge in IT support and operations, computer
+            maintenance, and basic troubleshooting. I'm also interested in
+            networking fundamentals and cybersecurity.
           </p>
           <p>
-            I'm particularly interested in the intersection of development and
-            design—building solutions that are not only functional but also
-            intuitive and meaningful to their users.
+            My interests also include software and web development, technical
+            documentation, and UI/UX design?creating useful, clear experiences
+            for people.
           </p>
           <p>
-            I'm continuously learning, experimenting with new tools, and
-            looking for opportunities to grow as an IT professional.
+            I'm continuing to develop these skills through my studies and
+            projects, and hope to contribute and learn in an IT internship.
           </p>
         </div>
       </div>
