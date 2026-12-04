@@ -467,13 +467,12 @@ function HazoraCaseStudyPage() {
             />
             <div className="rounded-card border border-border bg-surface p-5 sm:p-7">
               <h3 className="font-heading text-lg font-semibold tracking-tight">
-                UI Designer &amp; Lead Researcher
+                Researcher and Developer
               </h3>
               <p className="mt-3 text-sm leading-7 text-muted sm:text-base">
-                My primary contributions to HAZORA focused on designing the
-                user interfaces for both the web monitoring platform and
-                Android application, as well as leading the research component
-                of the capstone project.
+                My contributions focused on UI design for the web dashboard
+                and mobile application, research, feature planning, technical
+                documentation, and technical considerations.
               </p>
               <ul className="mt-5 space-y-4 border-t border-border pt-5">
                 <li>
@@ -499,7 +498,7 @@ function HazoraCaseStudyPage() {
                     Research Leadership
                   </h4>
                   <p className="mt-1 text-sm leading-6 text-muted">
-                    Served as Lead Researcher for the capstone project.
+                    Contributed research and feature planning for the capstone.
                   </p>
                 </li>
               </ul>

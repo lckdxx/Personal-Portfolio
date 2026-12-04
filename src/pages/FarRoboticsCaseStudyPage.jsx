@@ -88,7 +88,7 @@ function SectionHeading({ eyebrow, title, description, id }) {
 
 function ProjectPhoto({ photo }) {
   return (
-    <figure className="overflow-hidden rounded-card border border-border bg-surface">
+    <figure className="flex h-full flex-col overflow-hidden rounded-card border border-border bg-surface">
       <a
         href={photo.src}
         target="_blank"
@@ -100,10 +100,10 @@ function ProjectPhoto({ photo }) {
           src={photo.src}
           alt={photo.alt}
           loading="lazy"
-          className="block aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover/image:scale-[1.015]"
+          className="block h-auto w-full object-contain"
         />
       </a>
-      <figcaption className="border-t border-border px-4 py-4 sm:px-5">
+      <figcaption className="mt-auto border-t border-border px-4 py-4 sm:px-5">
         <h3 className="font-heading text-base font-semibold">{photo.title}</h3>
         <p className="mt-1 text-sm leading-6 text-muted">{photo.description}</p>
       </figcaption>
@@ -137,9 +137,10 @@ function FarRoboticsCaseStudyPage() {
                   Fire Assailant Robot
                 </p>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:text-base">
-                  A compact firefighting robot concept exploring how a robot
-                  could detect a nearby household flame, move toward it, and
-                  activate a water pump in response.
+                  A compact firefighting robot concept developed to help
+                  address unwanted household fire incidents and reduce
+                  accident risks. It detects a nearby flame, moves toward it,
+                  and activates a water pump in an attempt to extinguish it.
                 </p>
 
                 <dl className="mt-7 grid grid-cols-2 gap-3">
@@ -168,12 +169,12 @@ function FarRoboticsCaseStudyPage() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Open full-size photo of the F.A.R. prototype"
-                  className="group/image block overflow-hidden"
+                  className="group/image block overflow-hidden bg-surface-subtle"
                 >
                   <img
                     src={photos[0].src}
                     alt={photos[0].alt}
-                    className="block aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover/image:scale-[1.015]"
+                    className="block h-auto w-full object-contain"
                   />
                 </a>
                 <figcaption className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 text-xs text-muted sm:px-5">
@@ -199,10 +200,11 @@ function FarRoboticsCaseStudyPage() {
             />
             <div className="space-y-5 text-sm leading-7 text-muted sm:text-base">
               <p>
-                Small household fires can develop quickly. F.A.R. explored a
-                compact robot that could sense a nearby flame and respond with
-                a water pump, bringing detection and an initial response into
-                one academic prototype.
+                F.A.R. was developed as a compact firefighting robot concept
+                to help address unwanted household fire incidents and reduce
+                accident risks. The group explored a sensor-led sequence that
+                detects a nearby flame and attempts to respond with a water
+                pump.
               </p>
               <p>
                 The project objective was to investigate this sensor-led

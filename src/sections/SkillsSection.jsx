@@ -17,7 +17,7 @@ function SkillsSection() {
       <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14 lg:px-12 lg:py-24">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-            03 / Capabilities
+            04 / Capabilities
           </p>
           <h2
             id="skills-title"

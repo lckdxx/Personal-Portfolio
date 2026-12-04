@@ -5,24 +5,45 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 
 const projects = [
   {
-    name: 'HAZORA',
-    title: 'HAZORA — IoT-Based Hazard Detection System with AI Integration',
+    id: 'cognify',
+    name: 'Cognify',
+    title: 'Cognify — AI-Assisted Academic Advising Platform',
     description:
-      'An IoT-based hazard detection system that uses ESP32-CAM and AI-powered computer vision to monitor construction-site safety, including PPE compliance and selected workplace hazards.',
-    technologies: [
-      'IoT',
-      'ESP32-CAM',
-      'YOLOv8',
-      'Computer Vision',
-      'Web Development',
-      'Android Development',
-    ],
+      'An AI-assisted academic advising platform. My role was Full Stack Developer.',
+    technologies: ['Django', 'PostgreSQL'],
+    context: 'Academic project.',
+    role: 'Full Stack Developer',
+    to: '/projects/cognify',
+    image: null,
+  },
+  {
+    id: 'hazora-web',
+    name: 'HAZORA',
+    title: 'HAZORA — Web Dashboard UI/UX',
+    description:
+      'Focused on web dashboard UI design, research, feature planning, technical documentation, and technical considerations for the HAZORA capstone.',
+    technologies: ['Web Dashboard', 'UI/UX Design'],
     context: 'Academic capstone project developed for an ArchEn Inc. target context.',
+    role: 'Researcher and Developer',
     to: '/projects/hazora',
     image: asset('images/hazora-web/dashboard.png'),
     imageAlt: 'HAZORA web analytics dashboard with incident, PPE, and risk overview panels',
   },
   {
+    id: 'hazora-mobile',
+    name: 'HAZORA',
+    title: 'HAZORA — Mobile App Early Development',
+    description:
+      'Focused on mobile UI design and early development, alongside research, feature planning, technical documentation, and technical considerations.',
+    technologies: ['Android App', 'UI Design'],
+    context: 'Academic capstone project developed for an ArchEn Inc. target context.',
+    role: 'Researcher and Developer',
+    to: '/projects/hazora',
+    image: asset('images/hazora-mobile/home-dashboard.png'),
+    imageAlt: 'HAZORA mobile home dashboard with monitoring status and quick actions',
+  },
+  {
+    id: 'far-robotics',
     name: 'F.A.R. — FIRE ASSAILANT ROBOT',
     title: 'F.A.R. — FIRE ASSAILANT ROBOT',
     description:
@@ -53,7 +74,7 @@ function ProjectsSection() {
         <div className="mb-8 grid gap-4 sm:mb-10 sm:grid-cols-[0.7fr_1.3fr] sm:items-end sm:gap-14">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-              02 / Selected work
+              03 / Selected work
             </p>
             <h2
               id="projects-title"
@@ -72,15 +93,21 @@ function ProjectsSection() {
         <div className="grid items-stretch gap-5 lg:grid-cols-2">
           {projects.map((project, index) => (
             <article
-              key={project.to}
+              key={project.id}
               className="flex min-w-0 flex-col overflow-hidden rounded-card border border-border bg-surface"
             >
               <div className="aspect-[16/8] min-h-44 border-b border-border bg-surface-subtle sm:min-h-52">
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  className="h-full w-full object-cover"
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full items-center justify-center px-6 text-center font-heading text-2xl font-semibold tracking-tight text-accent sm:text-3xl">
+                    Cognify
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-1 flex-col p-5 sm:p-7">
@@ -108,22 +135,24 @@ function ProjectsSection() {
                   {project.role && (
                     <>
                       <p className="mt-3 text-sm font-medium text-foreground">
-                        Role: {project.role}
+                        {project.role}
                       </p>
-                      <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
-                        {project.contributions.map((contribution) => (
-                          <li
-                            key={contribution}
-                            className="flex items-start gap-2.5"
-                          >
-                            <span
-                              aria-hidden="true"
-                              className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-accent"
-                            />
-                            <span>{contribution}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      {project.contributions && (
+                        <ul className="mt-3 space-y-2 text-sm leading-6 text-muted">
+                          {project.contributions.map((contribution) => (
+                            <li
+                              key={contribution}
+                              className="flex items-start gap-2.5"
+                            >
+                              <span
+                                aria-hidden="true"
+                                className="mt-[0.65rem] size-1.5 shrink-0 rounded-full bg-accent"
+                              />
+                              <span>{contribution}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </>
                   )}
                 </div>

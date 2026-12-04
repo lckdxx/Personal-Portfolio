@@ -17,6 +17,10 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route
+            path="/projects/cognify"
+            element={<ProjectPlaceholderPage title="Cognify" />}
+          />
+          <Route
             path="/projects/hazora"
             element={<HazoraCaseStudyPage />}
           />

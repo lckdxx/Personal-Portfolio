@@ -30,7 +30,7 @@ function AboutSection() {
           </p>
           <p>
             My interests also include software and web development, technical
-            documentation, and UI/UX design?creating useful, clear experiences
+            documentation, and UI/UX design—creating useful, clear experiences
             for people.
           </p>
           <p>
