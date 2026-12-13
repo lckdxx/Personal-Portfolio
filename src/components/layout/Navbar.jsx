@@ -1,5 +1,5 @@
 import { Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ThemeToggle from '../ui/ThemeToggle.jsx'
 
@@ -8,20 +8,31 @@ const navigation = [
   { label: 'About', hash: '#about' },
   { label: 'Projects', hash: '#projects' },
   { label: 'Skills', hash: '#skills' },
+  { label: 'Certificates', hash: '#certificates' },
   { label: 'Contact', hash: '#contact' },
 ]
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHash, setActiveHash] = useState('')
   const { pathname, hash } = useLocation()
   const onHomePage = pathname === '/'
 
-  function isActive(item) {
-    if (item.hash === '#projects' && pathname.startsWith('/projects/')) {
-      return true
-    }
+  useEffect(() => {
+    if (!onHomePage) return undefined
+    const sections = navigation.map(({ hash: sectionHash }) => document.querySelector(sectionHash)).filter(Boolean)
+    if (!sections.length) return undefined
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting)
+        .sort((a, b) => Math.abs(a.boundingClientRect.top - 110) - Math.abs(b.boundingClientRect.top - 110))
+      if (visible[0]) setActiveHash(`#${visible[0].target.id}`)
+    }, { rootMargin: '-100px 0px -55% 0px', threshold: [0, 0.1, 0.25] })
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [onHomePage])
 
-    return onHomePage && (hash === item.hash || (!hash && item.hash === '#home'))
+  function isActive(item) {
+    return onHomePage && (activeHash ? activeHash === item.hash : hash === item.hash || (!hash && item.hash === '#home'))
   }
 
   return (
@@ -30,17 +41,17 @@ function Navbar() {
         <Link
           to="/#home"
           onClick={() => setMenuOpen(false)}
-          className="inline-flex min-h-11 items-center gap-3 text-foreground"
-          aria-label="Jaycee Thea L. Guarino — Home"
+          className="group relative inline-flex min-h-11 shrink-0 items-center gap-3 text-foreground focus-visible:outline-none"
+          aria-label="Jaycee Guarino — Home"
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-9 items-center justify-center rounded-full bg-accent text-xs font-semibold tracking-wide text-accent-foreground"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-accent text-xs font-semibold tracking-wide text-accent-foreground transition-[width] duration-300 ease-out motion-reduce:transition-none lg:group-hover:w-[180px] lg:group-focus-visible:w-[180px]"
           >
-            JG
-          </span>
-          <span className="hidden text-sm font-medium sm:inline">
-            Jaycee Guarino
+            <span className="shrink-0">JG</span>
+            <span className="w-0 overflow-hidden whitespace-nowrap text-left text-sm font-medium opacity-0 transition-[width,opacity] duration-300 ease-out motion-reduce:transition-none lg:group-hover:ml-2 lg:group-hover:w-[120px] lg:group-hover:opacity-100 lg:group-focus-visible:ml-2 lg:group-focus-visible:w-[120px] lg:group-focus-visible:opacity-100">
+              Jaycee Guarino
+            </span>
           </span>
         </Link>
 

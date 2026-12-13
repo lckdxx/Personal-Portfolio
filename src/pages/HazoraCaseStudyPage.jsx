@@ -1,5 +1,6 @@
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Bell,
   Camera,
@@ -366,8 +367,9 @@ function HazoraCaseStudyPage() {
         </section>
 
         <section
+          id="mobile-showcase"
           aria-labelledby="mobile-showcase-title"
-          className="border-b border-border"
+          className="scroll-mt-24 border-b border-border sm:scroll-mt-28"
         >
           <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
             <SectionHeading
@@ -456,9 +458,7 @@ function HazoraCaseStudyPage() {
           </div>
         </section>
 
-        <section
-          aria-labelledby="role-title"
-        >
+        <section aria-labelledby="role-title" className="border-b border-border">
           <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16 lg:px-12 lg:py-20">
             <SectionHeading
               id="role-title"
@@ -505,6 +505,26 @@ function HazoraCaseStudyPage() {
             </div>
           </div>
         </section>
+
+        <nav
+          aria-label="Project navigation"
+          className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:py-12 lg:px-12"
+        >
+          <Link
+            to="/#projects"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+          >
+            <ArrowLeft aria-hidden="true" size={17} />
+            Back to all projects
+          </Link>
+          <Link
+            to="/projects/far-robotics"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-accent"
+          >
+            Explore next project
+            <ArrowRight aria-hidden="true" size={17} />
+          </Link>
+        </nav>
       </article>
     </main>
   )

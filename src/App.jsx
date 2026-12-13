@@ -6,6 +6,7 @@ import ScrollToHash from './components/routing/ScrollToHash.jsx'
 import HomePage from './pages/HomePage.jsx'
 import HazoraCaseStudyPage from './pages/HazoraCaseStudyPage.jsx'
 import FarRoboticsCaseStudyPage from './pages/FarRoboticsCaseStudyPage.jsx'
+import CognifyCaseStudyPage from './pages/CognifyCaseStudyPage.jsx'
 import ProjectPlaceholderPage from './pages/ProjectPlaceholderPage.jsx'
 
 function App() {
@@ -18,7 +19,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route
             path="/projects/cognify"
-            element={<ProjectPlaceholderPage title="Cognify" />}
+            element={<CognifyCaseStudyPage />}
           />
           <Route
             path="/projects/hazora"

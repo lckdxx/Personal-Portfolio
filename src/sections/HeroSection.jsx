@@ -15,25 +15,25 @@ function HeroSection() {
         initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.45, ease: 'easeOut' }}
-        className="mx-auto flex min-h-[min(76vh,760px)] max-w-6xl flex-col justify-center px-5 py-16 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+        className="mx-auto flex max-w-6xl flex-col justify-center px-5 py-12 sm:px-8 sm:py-14 lg:min-h-[min(78vh,700px)] lg:px-12 lg:py-16"
       >
-        <div className="max-w-5xl">
-          <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-accent sm:mb-6 sm:text-sm">
+        <div className="grid w-full items-center gap-9 md:grid-cols-[minmax(0,1fr)_minmax(220px,0.72fr)] md:gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(300px,0.8fr)] lg:gap-16">
+          <div className="min-w-0">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:mb-5 sm:text-sm">
             Hybrid IT Professional / IT Intern
           </p>
           <h1
             id="hero-title"
-            className="max-w-5xl font-heading text-4xl font-semibold leading-[1.08] tracking-[-0.05em] sm:text-6xl lg:text-7xl"
+            className="max-w-2xl font-heading text-4xl font-semibold leading-[1.1] tracking-[-0.045em] sm:text-5xl lg:text-[3.5rem]"
           >
-            Bridging IT support, security, and software development.
+            Technology enthusiast.<br />
+            Creative problem solver.<br />
+            Aspiring IT professional.
           </h1>
-          <p className="mt-6 max-w-3xl text-base leading-7 text-muted sm:mt-7 sm:text-lg sm:leading-8">
-            I'm Jaycee Thea L. Guarino, a fourth-year BS Information Technology
-            student seeking an IT internship. My studies and projects have
-            introduced me to IT support, troubleshooting, networking,
-            cybersecurity, software development, and technical documentation.
+          <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:mt-6 sm:text-lg sm:leading-8">
+            I'm Jaycee, a fourth-year BS Information Technology student with experience in software development, IT support, and collaborative technical projects. I enjoy building practical solutions, exploring new technologies, and turning ideas into useful experiences.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7">
             <Button
               to="/#projects"
               variant="primary"
@@ -54,13 +54,26 @@ function HeroSection() {
               <ArrowDown aria-hidden="true" size={16} />
             </Button>
           </div>
-          <div className="mt-5 inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-2 text-sm leading-5 text-muted sm:mt-6 sm:px-4">
+          <div className="mt-4 inline-flex max-w-full items-center gap-2 text-sm leading-5 text-muted">
             <BriefcaseBusiness
               aria-hidden="true"
               className="shrink-0 text-accent"
-              size={17}
+              size={15}
             />
-            <span>Open to Internship Opportunities</span>
+            <span>Open to IT internship opportunities</span>
+          </div>
+          </div>
+          <div className="mx-auto w-full max-w-[260px] md:max-w-[250px] lg:max-w-[330px]">
+            <div className="aspect-square overflow-hidden rounded-full border border-border bg-surface-subtle">
+              <img
+                src={`${import.meta.env.BASE_URL}images/jaycee-guarino-portrait.webp`}
+                alt="Professional portrait of Jaycee with long dark hair, wearing a white blouse and smiling."
+                className="h-full w-full rounded-full object-cover object-[center_38%]"
+                width="1254"
+                height="1254"
+                fetchPriority="high"
+              />
+            </div>
           </div>
         </div>
       </motion.div>
