@@ -54,7 +54,7 @@ function DesignSystemPreview() {
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               A minimal editorial system built around clear typography,
-              generous space, and a quiet teal accent.
+              generous space, and a quiet mauve accent.
             </p>
           </div>
           <div className="flex items-center gap-3 self-start rounded-full border border-border bg-surface px-4 py-2.5 text-sm text-muted lg:self-end">

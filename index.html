@@ -8,7 +8,7 @@
       name="description"
       content="Personal portfolio of Jaycee Thea L. Guarino, a Hybrid IT Professional."
     />
-    <meta name="theme-color" content="#f7f8f6" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +30,8 @@
         }
 
         document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === 'dark' ? '#19151b' : '#ffffff'
       })()
     </script>
     <script>

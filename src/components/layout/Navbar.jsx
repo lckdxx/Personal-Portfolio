@@ -14,25 +14,35 @@ const navigation = [
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeHash, setActiveHash] = useState('')
   const { pathname, hash } = useLocation()
   const onHomePage = pathname === '/'
+  const [activeHash, setActiveHash] = useState(() =>
+    navigation.some((item) => item.hash === window.location.hash)
+      ? window.location.hash
+      : '#home',
+  )
 
   useEffect(() => {
     if (!onHomePage) return undefined
-    const sections = navigation.map(({ hash: sectionHash }) => document.querySelector(sectionHash)).filter(Boolean)
-    if (!sections.length) return undefined
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting)
-        .sort((a, b) => Math.abs(a.boundingClientRect.top - 110) - Math.abs(b.boundingClientRect.top - 110))
-      if (visible[0]) setActiveHash(`#${visible[0].target.id}`)
-    }, { rootMargin: '-100px 0px -55% 0px', threshold: [0, 0.1, 0.25] })
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [onHomePage])
+
+    const updateActiveSection = () => {
+      const activeSection = navigation
+        .filter(({ hash: sectionHash }) => document.querySelector(sectionHash))
+        .filter(({ hash: sectionHash }) => document.querySelector(sectionHash).getBoundingClientRect().top <= 160)
+        .at(-1)
+      setActiveHash(activeSection?.hash ?? '#home')
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [onHomePage, pathname, hash])
 
   function isActive(item) {
-    return onHomePage && (activeHash ? activeHash === item.hash : hash === item.hash || (!hash && item.hash === '#home'))
+    return onHomePage && activeHash === item.hash
   }
 
   return (
@@ -61,6 +71,7 @@ function Navbar() {
               <li key={item.hash}>
                 <Link
                   to={`/${item.hash}`}
+                  onClick={() => setActiveHash(item.hash)}
                   aria-current={isActive(item) ? 'location' : undefined}
                   className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors hover:bg-surface-subtle hover:text-foreground ${
                     isActive(item) ? 'font-medium text-accent' : 'text-muted'
@@ -104,7 +115,10 @@ function Navbar() {
               <Link
                 to={`/${item.hash}`}
                 aria-current={isActive(item) ? 'location' : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={() => {
+                  setMenuOpen(false)
+                  setActiveHash(item.hash)
+                }}
                 className={`flex min-h-12 items-center border-b border-border px-2 text-sm last:border-b-0 ${
                   isActive(item) ? 'font-medium text-accent' : 'text-muted'
                 }`}

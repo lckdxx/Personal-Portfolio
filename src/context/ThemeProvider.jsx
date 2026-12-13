@@ -13,6 +13,8 @@ export function ThemeProvider({ children }) {
   const toggleTheme = useCallback(() => {
     const nextTheme = theme === 'light' ? 'dark' : 'light'
     document.documentElement.dataset.theme = nextTheme
+    document.querySelector('meta[name="theme-color"]').content =
+      nextTheme === 'dark' ? '#19151b' : '#ffffff'
     setTheme(nextTheme)
 
     try {
